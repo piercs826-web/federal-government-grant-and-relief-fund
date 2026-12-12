@@ -1,11 +1,14 @@
 interface AdBannerProps {
   src: string;
-  config?: string;
+  containerId: string;
   label?: string;
 }
 
-// Injects the ad network's scripts into a container so the ad renders in place.
-export default function AdBanner({ src, config, label = 'Advertisement' }: AdBannerProps) {
+export default function AdBanner({
+  src,
+  containerId,
+  label = 'Advertisement',
+}: AdBannerProps) {
   return (
     <div
       className="flex items-center justify-center"
@@ -14,15 +17,14 @@ export default function AdBanner({ src, config, label = 'Advertisement' }: AdBan
         if (!node || node.dataset.injected === 'true') return;
         node.dataset.injected = 'true';
 
-        if (config) {
-          const configScript = document.createElement('script');
-          configScript.text = config;
-          node.appendChild(configScript);
-        }
+        const adContainer = document.createElement('div');
+        adContainer.id = containerId;
+        node.appendChild(adContainer);
 
         const loaderScript = document.createElement('script');
         loaderScript.src = src;
         loaderScript.async = true;
+        loaderScript.setAttribute('fetchpriority', 'high');
         loaderScript.setAttribute('data-cfasync', 'false');
         node.appendChild(loaderScript);
       }}
