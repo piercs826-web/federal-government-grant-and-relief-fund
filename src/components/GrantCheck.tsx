@@ -16,6 +16,12 @@ export default function GrantCheck() {
     setStatus('submitting');
     setErrorMessage('');
 
+    if (!supabase) {
+      setErrorMessage('This form is temporarily unavailable. Please try again later.');
+      setStatus('error');
+      return;
+    }
+
     const { error } = await supabase.from('grant_eligibility_checks').insert({
       full_name: fullName.trim(),
       phone_number: phoneNumber.trim(),
