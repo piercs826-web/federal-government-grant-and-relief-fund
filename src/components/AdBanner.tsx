@@ -5,6 +5,8 @@ interface AdBannerProps {
   label?: string;
 }
 
+let configuredAdScriptQueue = Promise.resolve();
+
 export default function AdBanner({
   src,
   config,
@@ -13,16 +15,32 @@ export default function AdBanner({
 }: AdBannerProps) {
   return (
     <div
-      className="flex items-center justify-center"
+      className="flex max-w-full items-center justify-center overflow-x-auto"
       aria-label={label}
       ref={(node) => {
         if (!node || node.dataset.injected === 'true') return;
         node.dataset.injected = 'true';
 
         if (config) {
-          const configScript = document.createElement('script');
-          configScript.text = config;
-          node.appendChild(configScript);
+          configuredAdScriptQueue = configuredAdScriptQueue.then(
+            () =>
+              new Promise<void>((resolve) => {
+                const configScript = document.createElement('script');
+                configScript.text = config;
+                node.appendChild(configScript);
+
+                const loaderScript = document.createElement('script');
+                loaderScript.src = src;
+                loaderScript.setAttribute('data-cfasync', 'false');
+                loaderScript.onload = () => resolve();
+                loaderScript.onerror = () => {
+                  console.error(`Failed to load advertisement script: ${src}`);
+                  resolve();
+                };
+                node.appendChild(loaderScript);
+              }),
+          );
+          return;
         }
 
         if (containerId) {
@@ -33,8 +51,8 @@ export default function AdBanner({
 
         const loaderScript = document.createElement('script');
         loaderScript.src = src;
-        loaderScript.async = !config;
-        if (!config) loaderScript.setAttribute('fetchpriority', 'high');
+        loaderScript.async = true;
+        loaderScript.setAttribute('fetchpriority', 'high');
         loaderScript.setAttribute('data-cfasync', 'false');
         node.appendChild(loaderScript);
       }}

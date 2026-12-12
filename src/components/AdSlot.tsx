@@ -11,6 +11,15 @@ const TALL_BANNER_CONFIG = `atOptions = {
 };`;
 const TALL_BANNER_SRC =
   'https://bauval.org/22/dbf758c066f19244d950001b5c9e4793';
+const WIDE_BANNER_CONFIG = `atOptions = {
+  'key' : 'bd0995973eafe88e509b14d0d5f427f8',
+  'format' : 'iframe',
+  'height' : 90,
+  'width' : 728,
+  'params' : {}
+};`;
+const WIDE_BANNER_SRC =
+  'https://bauval.org/22/bd0995973eafe88e509b14d0d5f427f8';
 
 export default function AdSlot() {
   return (
@@ -28,6 +37,11 @@ export default function AdSlot() {
           <AdBanner
             src={TALL_BANNER_SRC}
             config={TALL_BANNER_CONFIG}
+            label="Advertisement banner"
+          />
+          <AdBanner
+            src={WIDE_BANNER_SRC}
+            config={WIDE_BANNER_CONFIG}
             label="Advertisement banner"
           />
         </div>
