@@ -1,11 +1,13 @@
 interface AdBannerProps {
   src: string;
-  containerId: string;
+  config?: string;
+  containerId?: string;
   label?: string;
 }
 
 export default function AdBanner({
   src,
+  config,
   containerId,
   label = 'Advertisement',
 }: AdBannerProps) {
@@ -17,14 +19,22 @@ export default function AdBanner({
         if (!node || node.dataset.injected === 'true') return;
         node.dataset.injected = 'true';
 
-        const adContainer = document.createElement('div');
-        adContainer.id = containerId;
-        node.appendChild(adContainer);
+        if (config) {
+          const configScript = document.createElement('script');
+          configScript.text = config;
+          node.appendChild(configScript);
+        }
+
+        if (containerId) {
+          const adContainer = document.createElement('div');
+          adContainer.id = containerId;
+          node.appendChild(adContainer);
+        }
 
         const loaderScript = document.createElement('script');
         loaderScript.src = src;
-        loaderScript.async = true;
-        loaderScript.setAttribute('fetchpriority', 'high');
+        loaderScript.async = !config;
+        if (!config) loaderScript.setAttribute('fetchpriority', 'high');
         loaderScript.setAttribute('data-cfasync', 'false');
         node.appendChild(loaderScript);
       }}
