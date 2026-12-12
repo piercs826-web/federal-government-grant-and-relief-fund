@@ -20,6 +20,8 @@ const WIDE_BANNER_CONFIG = `atOptions = {
 };`;
 const WIDE_BANNER_SRC =
   'https://bauval.org/22/bd0995973eafe88e509b14d0d5f427f8';
+const EXTRA_BANNER_SRC =
+  'https://bauval.org/14/310620e411355a7f916f51065a48d58b';
 
 export default function AdSlot() {
   return (
@@ -44,6 +46,7 @@ export default function AdSlot() {
             config={WIDE_BANNER_CONFIG}
             label="Advertisement banner"
           />
+          <AdBanner src={EXTRA_BANNER_SRC} label="Advertisement banner" />
         </div>
       </div>
     </section>
